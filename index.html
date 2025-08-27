@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Visualizer</title>
+    <!-- linked css file  -->
+     <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+
+    <!-- header section start  -->
+    <header>
+        <h1>Music Visualizer</h1>
+        <!-- badge  -->
+        <span class="badge">Advanced Pure JS + CSS</span>
+
+        <!-- controls  -->
+        <div class="controls">
+            <!-- play button  -->
+            <button class="btn primary" id="playBtn" disabled>Play</button>
+
+            <!-- source  -->
+            <select id="source">
+                <option value="file" selected>File</option>
+                <option value="mic">Microphone</option>
+            </select>
+
+            <!-- mode  -->
+            <select id="mode">
+                <option value="bars" selected>Bars</option>
+                <option value="dots">Circular Dots</option>
+                <option value="wave">Wave</option>
+            </select>
+
+            <!-- theme  -->
+            <select id="theme">
+                <option value="violet" selected>Violet</option>
+                <option value="ocean">ocean</option>
+                <option value="sunset">Sunset</option>
+                <option value="neon">neon</option>
+            </select>
+        </div>
+    </header>
+    <!-- header section end -->
+
+
+    <!-- main content start  -->
+    <main>
+
+        <!-- panel section  -->
+        <section class="panel">
+            <!-- audio  -->
+            <h2>Audio</h2>
+
+            <!-- grid  -->
+            <div class="grid">
+                <!-- dropzone  -->
+                <div class="dropzone" id="dropzone">
+                    <input type="file" accept="audio/*" id="file">
+                    <label for="file" class="file-label">Choose or drop and audio file</label>
+                    <div class="hint">
+                        MP3, WAV, M4A, etc. Or switch to <strong>Microphone</strong> from source.
+                    </div>
+                </div>
+
+                <!-- meta  -->
+                <div class="meta" id="meta"></div>
+
+                <!-- range row  -->
+                <div class="range-row">
+                    <label> Sensitivity</label>
+                    <input type="range" id="sensitivity" min="0.5" max="3" value="1" step="0.1">
+                </div>
+
+                <!-- range row  -->
+                <div class="range-row">
+                    <label>Smoothing</label>
+                    <input type="range" id="smoothing" min="0" max="0.95" value="0.7" step="0.05">
+                </div>
+
+                
+                <!-- range row  -->
+                <div class="range-row">
+                    <label>Bar Count</label>
+                    <input type="range" id="barCount" min="16" max="128" value="64" step="5">
+                </div>
+            </div>
+        </section>
+
+
+        <!-- section panel stage  -->
+         <section class="panel stage" id="stage">
+            <div class="bars" id="bars"></div>
+            <div class="dots" id="dots"></div>
+            <canvas id="wave"></canvas>
+         </section>
+
+    </main>
+    <!-- main content end -->
+
+
+    <!-- footer section start  -->
+     <footer>
+        <span>Tip: Press <span class="kbd">Space</span> to Play/Pause. Try different modes, themes & mic source.</span>
+     </footer>
+    <!-- footer section end  -->
+
+    <!-- audio  -->
+     <audio id="audio" crossorigin="anonymous"></audio>
+
+
+
+     <!-- linked js file  -->
+      <script src="/script.js"></script>
+
+</body>
+
+</html>
